@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Australia Interest Rate Impact Calculator 2025 — RBA Rate Rise Mortgage Tool</title>
+  <meta name="description" content="Free Australian mortgage calculator: see exactly how RBA cash rate changes affect your repayments. Variable, fixed & split loans. Offset account, extra repayments, APRA buffer test, sensitivity table. Updated for 2025." />
+  <meta name="keywords" content="australia interest rate calculator 2025, rba rate rise mortgage impact, how much more will i pay if rates rise australia, rba cash rate mortgage calculator, australia home loan repayment calculator, apra serviceability buffer, offset account calculator australia, extra repayment calculator australia, rba 2025 rate cut calculator" />
+  <meta name="author" content="DarnOsint" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://DarnOsint.github.io/australia-interest-rate-impact-calculator/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Australia Interest Rate Impact Calculator 2025 — RBA Rate Rise Mortgage Tool" />
+  <meta property="og:description" content="Free tool: calculate exactly how any RBA rate change affects your Australian mortgage repayments. Supports variable, fixed & split loans, offset accounts, extra repayments, and APRA buffer testing." />
+  <meta property="og:url"         content="https://DarnOsint.github.io/australia-interest-rate-impact-calculator/" />
+  <meta property="og:image"       content="https://DarnOsint.github.io/australia-interest-rate-impact-calculator/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Australia Interest Rate Impact Calculator 2025" />
+  <meta name="twitter:description" content="See exactly how RBA rate changes affect your mortgage. Free, no sign-up required." />
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Australia Interest Rate Impact Calculator 2025",
+    "description": "Calculate how RBA cash rate changes affect Australian mortgage repayments. Supports variable, fixed, split loans, offset accounts, extra repayments, and APRA buffer testing.",
+    "url": "https://DarnOsint.github.io/australia-interest-rate-impact-calculator/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AUD" },
+    "author": { "@type": "Person", "name": "DarnOsint" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── Hero ── -->
+<header class="hero">
+  <div class="hero-badge">Free Australian Mortgage Tool</div>
+  <h1>Australia Interest Rate Impact Calculator 2025</h1>
+  <p>See exactly how RBA cash rate changes affect your mortgage repayments — variable, fixed, and split loans supported.</p>
+  <div class="rba-rate-badge">
+    <span class="dot"></span>
+    RBA Cash Rate: 4.10% (Feb 2025 cut)
+  </div>
+</header>
+
+<!-- ── Main ── -->
+<main class="container">
+  <div class="grid-main">
+
+    <!-- ══ LEFT: Input Panel ══ -->
+    <section>
+
+      <!-- Loan Details -->
+      <div class="card">
+        <div class="card-title"><span class="icon">🏠</span> Loan Details</div>
+
+        <div class="field">
+          <label for="loan-balance">Current Loan Balance</label>
+          <div class="input-prefix-wrap">
+            <span class="prefix">$</span>
+            <input type="number" id="loan-balance" min="0" max="10000000" step="1000" placeholder="500000" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="loan-term">Loan Term Remaining <span class="hint">(years)</span></label>
+          <div class="input-suffix-wrap">
+            <input type="number" id="loan-term" min="1" max="30" step="0.5" placeholder="25" />
+            <span class="suffix">yrs</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Loan Type</label>
+          <div class="toggle-group">
+            <button data-type="variable" class="active">Variable</button>
+            <button data-type="fixed">Fixed</button>
+            <button data-type="split">Split</button>
+          </div>
+          <div id="fixed-date-field" class="fixed-date-field mt-sm">
+            <label for="fixed-expiry">Fixed Rate Expiry Date</label>
+            <input type="date" id="fixed-expiry" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Repayment Type</label>
+          <div class="radio-group">
+            <label><input type="radio" name="repayment-type" value="pi" checked /> Principal &amp; Interest</label>
+            <label><input type="radio" name="repayment-type" value="io" /> Interest Only</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="payment-freq">Payment Frequency</label>
+          <select id="payment-freq">
+            <option value="monthly">Monthly</option>
+            <option value="fortnightly">Fortnightly</option>
+            <option value="weekly">Weekly</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Interest Rates -->
+      <div class="card mt-md">
+        <div class="card-title"><span class="icon">📊</span> Interest Rates</div>
+
+        <div class="field">
+          <label for="current-rate">Your Current Interest Rate</label>
+          <div class="input-suffix-wrap">
+            <input type="number" id="current-rate" min="0" max="25" step="0.01" placeholder="6.49" />
+            <span class="suffix">%</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="new-rate">New Interest Rate <span class="hint">(scenario to test)</span></label>
+          <div class="input-suffix-wrap">
+            <input type="number" id="new-rate" min="0" max="25" step="0.01" placeholder="6.24" />
+            <span class="suffix">%</span>
+          </div>
+          <p class="text-muted mt-sm">RBA cash rate is currently 4.10%. Standard variable rates typically carry a 2–3% lender spread above the cash rate.</p>
+        </div>
+
+        <div class="field">
+          <label>RBA Rate Change Slider <span class="hint">(±0.25% increments)</span></label>
+          <div class="slider-wrap">
+            <input type="range" id="rba-slider" min="-8" max="8" step="1" value="0" />
+            <span class="slider-value" id="slider-display-pill">0 steps (0.00%)</span>
+          </div>
+          <p id="rba-slider-display" class="text-muted mt-sm" style="font-size:0.75rem;"></p>
+        </div>
+      </div>
+
+      <!-- Advanced Options -->
+      <div class="card mt-md">
+        <div class="card-title"><span class="icon">⚙️</span> Advanced Options</div>
+
+        <div class="field">
+          <label for="offset-balance">Offset Account Balance <span class="hint">(optional)</span></label>
+          <div class="input-prefix-wrap">
+            <span class="prefix">$</span>
+            <input type="number" id="offset-balance" min="0" max="10000000" step="500" placeholder="0" />
+          </div>
+          <p class="text-muted mt-sm">Your offset balance reduces the principal on which interest is calculated.</p>
+        </div>
+
+        <div class="field">
+          <label for="extra-repayment">Extra Repayment per Month <span class="hint">(optional)</span></label>
+          <div class="input-prefix-wrap">
+            <span class="prefix">$</span>
+            <input type="number" id="extra-repayment" min="0" max="50000" step="50" placeholder="0" />
+          </div>
+          <p class="text-muted mt-sm">See how paying extra each month cuts your loan term and total interest.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══ RIGHT: Results Panel ══ -->
+    <section class="results-panel">
+
+      <!-- Hero Result -->
+      <div class="results-hero">
+        <h2>Repayment Comparison</h2>
+        <div class="repayment-compare">
+          <div class="repayment-box current">
+            <div class="label"><span id="display-freq-label-1">Monthly</span> — Current Rate</div>
+            <div class="amount" id="display-current-payment">$0.00</div>
+          </div>
+          <div class="arrow-icon">→</div>
+          <div class="repayment-box new">
+            <div class="label"><span id="display-freq-label-2">Monthly</span> — New Rate</div>
+            <div class="amount" id="display-new-payment">$0.00</div>
+            <div style="font-size:0.68rem;color:var(--text-muted);margin-top:0.2rem" id="display-new-rate"></div>
+          </div>
+        </div>
+        <div class="diff-row">
+          <div class="diff-pill" id="pill-monthly">
+            <span class="pill-label" id="pill-monthly-label">Monthly Difference</span>
+            <span class="pill-value" id="pill-monthly-value">$0.00</span>
+          </div>
+          <div class="diff-pill" id="pill-annual">
+            <span class="pill-label" id="pill-annual-label">Annual Difference</span>
+            <span class="pill-value" id="pill-annual-value">$0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- APRA Buffer Test -->
+      <div id="buffer-banner" class="buffer-banner pass">
+        <span>✓</span>
+        <span>Loading APRA buffer test…</span>
+      </div>
+
+      <!-- Key Stats -->
+      <div class="card">
+        <div class="card-title"><span class="icon">💰</span> Loan Cost Summary</div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-label">Total Interest — Current Rate</div>
+            <div class="stat-value blue" id="stat-total-int-current">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Interest — New Rate</div>
+            <div class="stat-value yellow" id="stat-total-int-new">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Interest Cost Difference</div>
+            <div class="stat-value" id="stat-interest-diff">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Payoff — Current Rate</div>
+            <div class="stat-value" id="stat-payoff-current">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Payoff — New Rate</div>
+            <div class="stat-value" id="stat-payoff-new">—</div>
+          </div>
+        </div>
+
+        <!-- Extra repayment stats — shown only when extra > 0 -->
+        <div id="extra-stats" style="display:none;">
+          <div class="section-label mt-md">Extra Repayment Impact</div>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-label">Interest Saved</div>
+              <div class="stat-value green" id="stat-extra-saving">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Time Saved</div>
+              <div class="stat-value purple" id="stat-extra-time">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sensitivity Table -->
+      <div class="card">
+        <div class="card-title"><span class="icon">📈</span> Rate Sensitivity Table</div>
+        <p class="text-muted" style="margin-bottom:0.85rem;font-size:0.78rem;">Repayments at various rate scenarios above your current rate.</p>
+        <table class="sensitivity-table">
+          <thead>
+            <tr>
+              <th>Interest Rate</th>
+              <th>Repayment</th>
+              <th>vs Current</th>
+            </tr>
+          </thead>
+          <tbody id="sensitivity-tbody">
+            <tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:1rem">Enter your loan details to calculate.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- RBA History Timeline -->
+      <div class="card">
+        <div class="collapsible-header open" tabindex="0" role="button" aria-expanded="true">
+          <span>📅 RBA Cash Rate History 2020–2025</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="collapsible-body open">
+          <p class="text-muted" style="font-size:0.75rem;margin-bottom:0.75rem;">Official Reserve Bank of Australia cash rate decisions.</p>
+          <div id="rba-timeline"></div>
+        </div>
+      </div>
+
+      <!-- Donate -->
+      <div class="donate-strip">
+        <h3>💖 Support This Free Tool</h3>
+        <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:0.85rem;">This tool is 100% free. If it saved you time or money, please consider a small donation to keep it running and updated.</p>
+        <div class="donate-addresses">
+          <div class="donate-addr">
+            <span class="chain">Bitcoin (BTC)</span>
+            <span class="addr" title="Click to copy">bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</span>
+          </div>
+          <div class="donate-addr">
+            <span class="chain">Solana (SOL)</span>
+            <span class="addr" title="Click to copy">DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div><!-- /grid-main -->
+
+  <!-- Full-width FAQ / Explainer (SEO) -->
+  <div class="card mt-lg full-width" style="margin-top:2rem;">
+    <div class="card-title"><span class="icon">❓</span> About This Calculator</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;font-size:0.85rem;color:var(--text-secondary);line-height:1.75;">
+      <div>
+        <strong style="color:var(--text-primary);display:block;margin-bottom:0.4rem;">How does an RBA rate change affect my mortgage?</strong>
+        When the RBA adjusts the cash rate, banks typically pass on most or all of the change to variable rate home loans within weeks. A 0.25% increase on a $500,000 loan with 25 years remaining adds roughly $75–$80 per month to your repayments.
+      </div>
+      <div>
+        <strong style="color:var(--text-primary);display:block;margin-bottom:0.4rem;">What is the APRA serviceability buffer?</strong>
+        APRA requires lenders to assess your ability to service your loan at your actual rate plus a 3% buffer. If you took out your loan in 2022 at 2.5%, you were stress-tested at 5.5%. This calculator runs the same test for you.
+      </div>
+      <div>
+        <strong style="color:var(--text-primary);display:block;margin-bottom:0.4rem;">How does an offset account save money?</strong>
+        An offset account reduces the principal on which interest is charged. A $50,000 offset balance on a $500,000 loan means you only pay interest on $450,000, saving thousands over the life of the loan.
+      </div>
+      <div>
+        <strong style="color:var(--text-primary);display:block;margin-bottom:0.4rem;">What is the RBA cash rate in 2025?</strong>
+        The RBA cut the cash rate to 4.10% in February 2025 — the first cut since November 2020, following 13 consecutive hikes from 0.10% to 4.35% between May 2022 and November 2023.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── Footer ── -->
+<footer>
+  <p>
+    Australia Interest Rate Impact Calculator &copy; 2025
+    <a href="https://github.com/DarnOsint/australia-interest-rate-impact-calculator" target="_blank" rel="noopener">DarnOsint</a>
+    — MIT License — Not financial advice. Always consult a licensed mortgage broker.
+  </p>
+  <p style="margin-top:0.4rem;">
+    <a href="https://DarnOsint.github.io/australia-interest-rate-impact-calculator">DarnOsint.github.io/australia-interest-rate-impact-calculator</a>
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
